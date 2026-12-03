@@ -217,8 +217,16 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/threshold":
+            # Bad input is the caller's error (400), not a server fault (500).
             try:
-                res = _evaluate_threshold(payload.get("threshold", 0.5))
+                th = float(payload.get("threshold", 0.5))
+                if th != th:  # NaN
+                    raise ValueError
+            except (TypeError, ValueError):
+                self._send_json(400, {"error": "threshold must be a number (clamped to 0.05-0.95)"})
+                return
+            try:
+                res = _evaluate_threshold(th)
                 self._send_json(200, res)
             except Exception as exc:
                 self._send_json(500, {"error": str(exc)})
