@@ -22,13 +22,11 @@ a per-row Python loop) -> feature engineering (nominal-category
 one-hot encoding + numeric scaling) -> a train/test split saved to
 data/features.parquet-equivalent (CSV, no extra dependency) for model.py.
 """
-import io
 import sqlite3
 import time
 import urllib.request
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler

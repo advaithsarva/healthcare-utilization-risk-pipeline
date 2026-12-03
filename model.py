@@ -10,7 +10,6 @@ import json
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier
@@ -22,7 +21,6 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-import pipeline
 
 DATA_DIR = Path(__file__).parent / "data"
 MODEL_PATH = DATA_DIR / "model.joblib"
